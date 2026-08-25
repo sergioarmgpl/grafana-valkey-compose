@@ -1,0 +1,35 @@
+version: "3.8"
+
+services:
+  grafana:
+    image: grafana/grafana:8.4.4
+    container_name: grafana
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+    depends_on:
+      - valkey
+
+  valkey:
+    image: valkey/valkey
+    container_name: valkey
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+#podman compose up -d
+#podman compose down
+#podman compose stop
+
+#docker run -d `
+#  --name valkey `
+#  --restart unless-stopped `
+#  -p 6379:6379 `
+#  -v valkey-data:/data `
+#  valkey/valkey
+#
+#docker run -d `
+#  --name grafana `
+#  --restart unless-stopped `
+#  -p 3000:3000 `
+#  grafana/grafana:8.4.4
